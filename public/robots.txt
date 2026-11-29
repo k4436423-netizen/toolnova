@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toolnova.k4436423.workers.dev/sitemap.xml
+Sitemap: https://toolnova-96x.pages.dev/sitemap.xml
