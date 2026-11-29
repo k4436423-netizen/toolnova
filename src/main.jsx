@@ -458,7 +458,7 @@ function App() {
     }
 
     canonical.href =
-      'https://toolnova.k4436423.workers.dev/' + path;
+      'https://toolnova-96x.pages.dev/' + path;
   }, [path]);
 
   return (
