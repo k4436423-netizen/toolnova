@@ -36,6 +36,58 @@ const descriptions = {
   'Anime Watch Time': 'Calculate total anime watching time using episode count and duration.'
 };
 
+
+const GA_ID = 'G-CM7ZZ5EJHX';
+function startAnalytics() {
+  if (localStorage.getItem('toolnova-consent') !== 'accepted') return;
+  if (document.getElementById('toolnova-ga')) return;
+  window['ga-disable-' + GA_ID] = false;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_ID, {allow_google_signals: false, allow_ad_personalization_signals: false});
+  const script = document.createElement('script');
+  script.id = 'toolnova-ga';
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(script);
+}
+function CookieConsent({dark}) {
+  const [open, setOpen] = S(!['accepted','rejected'].includes(localStorage.getItem('toolnova-consent')));
+  React.useEffect(() => {
+    startAnalytics();
+    const show = () => setOpen(true);
+    window.addEventListener('toolnova-cookie-settings', show);
+    return () => window.removeEventListener('toolnova-cookie-settings', show);
+  }, []);
+  function choose(accepted) {
+    localStorage.setItem('toolnova-consent', accepted ? 'accepted' : 'rejected');
+    setOpen(false);
+    if (accepted) startAnalytics();
+    else {
+      window['ga-disable-' + GA_ID] = true;
+      document.cookie.split(';').forEach(cookie => {
+        const name = cookie.split('=')[0].trim();
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          document.cookie = name + '=; Max-Age=0; path=/';
+          document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+        }
+      });
+      if (document.getElementById('toolnova-ga')) location.reload();
+    }
+  }
+  if (!open) return null;
+  return <aside className="panel" aria-label="Cookie preferences" style={{position:'fixed',bottom:16,right:16,left:'auto',width:'min(420px, calc(100% - 32px))',boxSizing:'border-box',zIndex:9999,boxShadow:'0 8px 40px #0005',background:dark?'#171b2b':'#fff',color:dark?'#fff':'#172033',borderRadius:16,padding:20}}>
+    <h2>Your privacy matters</h2>
+    <p>ToolNova uses optional Google Analytics cookies to understand website traffic. Your selected files are processed locally.</p>
+    <a href="/privacy" style={{color:dark?'#b9a7ff':'#5935bd'}}>Privacy Policy</a>
+    <div style={{display:'flex',gap:12,marginTop:16}}>
+      <button style={{flex:1,background:'#7856ef',color:'#fff'}} onClick={() => choose(false)}>Reject</button>
+      <button style={{flex:1,background:'#7856ef',color:'#fff'}} onClick={() => choose(true)}>Accept</button>
+    </div>
+  </aside>;
+}
+
 function App() {
   const [dark, D] = S(localStorage.theme !== 'light');
   const [q, Q] = S('');
@@ -50,7 +102,7 @@ function App() {
 
   const legal = {
     about: 'ToolNova provides free browser-based utilities.',
-    privacy: 'Selected files are processed in your browser. Theme and favorites are stored locally. No analytics or advertising scripts are included in this version.',
+    privacy: 'Selected files are processed in your browser. Theme, favorites and cookie preferences are stored locally. With your consent, Google Analytics collects website usage and device information to help us improve ToolNova. You can reject analytics or withdraw consent at any time using Cookie Settings in the footer. No advertising scripts are included in this version.',
     terms: 'Tools are provided as-is. Verify results before relying on them for important decisions.',
     contact: 'Contact details have not yet been configured by the site owner.'
   };
@@ -237,8 +289,10 @@ function App() {
         {Object.keys(legal).map(x => (
           <a key={x} href={'/' + x}>{x}</a>
         ))}
+        <button onClick={() => window.dispatchEvent(new Event('toolnova-cookie-settings'))}>Cookie Settings</button>
         <p>© 2026 ToolNova</p>
       </footer>
+      <CookieConsent dark={dark} />
     </div>
   );
 }
