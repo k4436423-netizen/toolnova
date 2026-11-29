@@ -37,6 +37,309 @@ const descriptions = {
 };
 
 
+const seoContent = {
+  "Image Compressor": {
+    "steps": [
+      "Choose an image",
+      "Enter a quality between 0 and 1",
+      "Run the tool and download the JPEG"
+    ],
+    "feature": "Adjustable JPEG quality for sharing and web use",
+    "question": "Will the file always be smaller?",
+    "answer": "No. Output size depends on the original image and selected quality."
+  },
+  "Image Resizer": {
+    "steps": [
+      "Choose an image",
+      "Enter the desired width and height in pixels",
+      "Run the tool to download the resized JPEG"
+    ],
+    "feature": "Custom pixel dimensions for thumbnails and uploads",
+    "question": "Is the aspect ratio preserved automatically?",
+    "answer": "No. Enter proportional dimensions to avoid stretching."
+  },
+  "JPG to PNG": {
+    "steps": [
+      "Select a JPG image",
+      "Click Run tool",
+      "Download the PNG file"
+    ],
+    "feature": "PNG output for workflows requiring that format",
+    "question": "Does conversion restore lost detail?",
+    "answer": "No. Converting a JPEG cannot recover detail lost during compression."
+  },
+  "PNG to JPG": {
+    "steps": [
+      "Select a PNG image",
+      "Click Run tool",
+      "Download the JPEG"
+    ],
+    "feature": "JPEG output for sharing and compatibility",
+    "question": "What happens to transparency?",
+    "answer": "Transparent areas are filled with white."
+  },
+  "WebP Converter": {
+    "steps": [
+      "Select an image",
+      "Click Run tool",
+      "Download the converted WebP"
+    ],
+    "feature": "WebP output in browsers supporting WebP encoding",
+    "question": "Is transparency preserved?",
+    "answer": "No. This tool fills the background with white."
+  },
+  "Image Cropper": {
+    "steps": [
+      "Select an image",
+      "Enter left and top offsets and crop width and height",
+      "Run the tool to export the crop"
+    ],
+    "feature": "Pixel-based crop selection",
+    "question": "What are the offsets measured from?",
+    "answer": "The top-left corner of the original image."
+  },
+  "Merge PDF": {
+    "steps": [
+      "Select multiple PDF files",
+      "Check the selection order",
+      "Run the tool to download one PDF"
+    ],
+    "feature": "Combine documents into a single file",
+    "question": "Can I merge password-protected PDFs?",
+    "answer": "Encrypted PDFs may not be supported."
+  },
+  "Split PDF": {
+    "steps": [
+      "Select a PDF",
+      "Enter the page number starting at 1",
+      "Run the tool to download that page"
+    ],
+    "feature": "Export one selected page as a PDF",
+    "question": "Does this split every page at once?",
+    "answer": "No. It exports one page per run."
+  },
+  "Image to PDF": {
+    "steps": [
+      "Select JPG or PNG images",
+      "Check their selection order",
+      "Run the tool to download the PDF"
+    ],
+    "feature": "One PDF page per selected image",
+    "question": "Which formats are supported?",
+    "answer": "Use JPEG or PNG files."
+  },
+  "PDF to Image": {
+    "steps": [
+      "Select a PDF",
+      "Click Run tool",
+      "Allow multiple downloads if prompted"
+    ],
+    "feature": "Export each page as a PNG image",
+    "question": "Does it export every page?",
+    "answer": "Yes. Each page is rendered and downloaded separately."
+  },
+  "Rotate PDF": {
+    "steps": [
+      "Select a PDF",
+      "Enter 90, 180 or 270 degrees",
+      "Run the tool to save the rotated PDF"
+    ],
+    "feature": "Rotate all pages together",
+    "question": "Can I rotate just one page?",
+    "answer": "Not directly. Extract that page first if needed."
+  },
+  "Extract PDF Pages": {
+    "steps": [
+      "Select a PDF",
+      "Enter first and last page numbers starting at 1",
+      "Run the tool to download the range"
+    ],
+    "feature": "Export a consecutive page range",
+    "question": "Is the last page included?",
+    "answer": "Yes, both endpoints are included for a valid range."
+  },
+  "Word Counter": {
+    "steps": [
+      "Paste your text",
+      "Click Run tool",
+      "Read the word count"
+    ],
+    "feature": "Quick whitespace-based word counting",
+    "question": "How are words counted?",
+    "answer": "Text is split at whitespace, so linguistic word boundaries may differ."
+  },
+  "Character Counter": {
+    "steps": [
+      "Paste your text",
+      "Click Run tool",
+      "Read the character count"
+    ],
+    "feature": "Counts Unicode code points including spaces",
+    "question": "Does an emoji always count as one?",
+    "answer": "No. Some displayed emoji contain multiple code points."
+  },
+  "Case Converter": {
+    "steps": [
+      "Paste your text",
+      "Click Run tool",
+      "Copy the uppercase or lowercase result"
+    ],
+    "feature": "Both case variants in one result",
+    "question": "Does it support title case?",
+    "answer": "No. This version produces uppercase and lowercase only."
+  },
+  "Remove Duplicate Lines": {
+    "steps": [
+      "Paste text with one item per line",
+      "Click Run tool",
+      "Copy the cleaned list"
+    ],
+    "feature": "Keeps the first occurrence of each exact line",
+    "question": "Are differently capitalized lines duplicates?",
+    "answer": "No. Matching is case-sensitive."
+  },
+  "Text Sorter": {
+    "steps": [
+      "Paste one item per line",
+      "Click Run tool",
+      "Copy the sorted list"
+    ],
+    "feature": "Locale-aware alphabetical sorting",
+    "question": "Does it remove duplicates?",
+    "answer": "No. Repeated lines remain in the result."
+  },
+  "Text to Base64": {
+    "steps": [
+      "Paste text",
+      "Click Run tool",
+      "Copy the encoded output"
+    ],
+    "feature": "UTF-8 text encoding for development workflows",
+    "question": "Is Base64 encryption?",
+    "answer": "No. It is reversible encoding and does not protect secrets."
+  },
+  "Age Calculator": {
+    "steps": [
+      "Select your birth date",
+      "Click Run tool",
+      "Read your age in completed years"
+    ],
+    "feature": "Birthday-aware age calculation",
+    "question": "Does it show months and days?",
+    "answer": "No. This version reports completed years only."
+  },
+  "GPA Calculator": {
+    "steps": [
+      "Enter comma-separated grade points from 0 to 4",
+      "Enter matching positive credits",
+      "Run the tool to calculate weighted GPA"
+    ],
+    "feature": "Credit-weighted calculation on a 4-point scale",
+    "question": "Does it convert letter grades?",
+    "answer": "No. Enter numerical grade points yourself."
+  },
+  "Percentage Calculator": {
+    "steps": [
+      "Enter the percentage",
+      "Enter the number",
+      "Click Run tool"
+    ],
+    "feature": "Find a percentage of a number",
+    "question": "What is 15 percent of 200?",
+    "answer": "30, calculated as 15 × 200 ÷ 100."
+  },
+  "BMI Calculator": {
+    "steps": [
+      "Enter weight in kilograms",
+      "Enter height in centimeters",
+      "Click Run tool"
+    ],
+    "feature": "Metric BMI calculation",
+    "question": "Does BMI diagnose health conditions?",
+    "answer": "No. BMI is a screening measure and not a diagnosis."
+  },
+  "Discount Calculator": {
+    "steps": [
+      "Enter the original price",
+      "Enter the discount percentage",
+      "Click Run tool"
+    ],
+    "feature": "Calculate the discounted price",
+    "question": "Does it include tax?",
+    "answer": "No. The result applies only the entered discount."
+  },
+  "Loan Calculator": {
+    "steps": [
+      "Enter principal and annual interest rate",
+      "Enter repayment duration in months",
+      "Click Run tool"
+    ],
+    "feature": "Estimate fixed monthly amortizing payments",
+    "question": "Does it include fees?",
+    "answer": "No. Actual lender payments may include fees and other charges."
+  },
+  "QR Code Generator": {
+    "steps": [
+      "Enter text or a URL",
+      "Click Run tool",
+      "Download the QR image"
+    ],
+    "feature": "Downloadable QR code for text or links",
+    "question": "Does it host my link?",
+    "answer": "No. It encodes the text or URL you enter."
+  },
+  "Password Generator": {
+    "steps": [
+      "Enter a length from 8 to 128",
+      "Click Run tool",
+      "Copy the generated password"
+    ],
+    "feature": "Browser cryptographic randomness with letters, numbers and symbols",
+    "question": "Is the password sent to a server by the generator?",
+    "answer": "No. Generation takes place locally in the browser."
+  },
+  "Color Picker": {
+    "steps": [
+      "Choose a color",
+      "Click Run tool",
+      "Copy its hexadecimal value"
+    ],
+    "feature": "Hex color codes for web design",
+    "question": "What format is the result?",
+    "answer": "A six-digit hexadecimal RGB color code."
+  },
+  "JSON Formatter": {
+    "steps": [
+      "Paste valid JSON",
+      "Click Run tool",
+      "Copy the formatted output"
+    ],
+    "feature": "Two-space indentation and syntax checking",
+    "question": "Does it repair invalid JSON?",
+    "answer": "No. Invalid JSON produces an error."
+  },
+  "Unit Converter": {
+    "steps": [
+      "Enter a distance in kilometers",
+      "Click Run tool",
+      "Read the distance in miles"
+    ],
+    "feature": "Kilometer-to-mile conversion to three decimal places",
+    "question": "Can it convert weight or temperature?",
+    "answer": "No. This version converts kilometers to miles only."
+  },
+  "Anime Watch Time": {
+    "steps": [
+      "Enter the episode count",
+      "Enter minutes per episode",
+      "Click Run tool"
+    ],
+    "feature": "Estimate total viewing hours",
+    "question": "Does it include movies or breaks?",
+    "answer": "Only if you account for their duration separately."
+  }
+};
+
 const GA_ID = 'G-CM7ZZ5EJHX';
 function startAnalytics() {
   if (localStorage.getItem('toolnova-consent') !== 'accepted') return;
@@ -184,10 +487,21 @@ function App() {
 
               <h2>How to use {t.n}</h2>
               <ol>
-                <li>Enter the required information or select your files.</li>
-                <li>Click Run tool to process your input.</li>
-                <li>View or download your result when available.</li>
+                {seoContent[t.n].steps.map(step => <li key={step}>{step}</li>)}
               </ol>
+
+              <h2>Features and benefits</h2>
+              <ul>
+                <li>{seoContent[t.n].feature}</li>
+                <li>Free to use without creating an account.</li>
+                <li>Tool inputs are processed in your browser.</li>
+              </ul>
+
+              <h2>Frequently asked questions</h2>
+              <h3>{seoContent[t.n].question}</h3>
+              <p>{seoContent[t.n].answer}</p>
+              <h3>Is {t.n} free to use?</h3>
+              <p>Yes. ToolNova does not require a subscription or account to use this tool.</p>
 
               <h2>Related tools</h2>
 
@@ -298,4 +612,3 @@ function App() {
 }
 
 createRoot(document.getElementById('root')).render(<App/>);
-
