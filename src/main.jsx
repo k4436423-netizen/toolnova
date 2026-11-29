@@ -404,11 +404,106 @@ function App() {
   const t = tools.find(item => slug(item.n) === path);
 
   const legal = {
-    about: 'ToolNova provides free browser-based utilities.',
-    privacy: 'Selected files are processed in your browser. Theme, favorites and cookie preferences are stored locally. With your consent, Google Analytics collects website usage and device information to help us improve ToolNova. You can reject analytics or withdraw consent at any time using Cookie Settings in the footer. No advertising scripts are included in this version.',
-    terms: 'Tools are provided as-is. Verify results before relying on them for important decisions.',
-    contact: 'Contact details have not yet been configured by the site owner.'
-  };
+  about: `Welcome to ToolNova, a free online platform designed to make everyday digital tasks easier.
+
+ToolNova provides 30 online tools for image editing, PDF management, text processing, calculations and general utilities.
+
+Our goal is to provide simple, accessible and convenient tools for students, professionals, creators and everyday users.
+
+Our tools work directly in your browser without requiring software installation or account registration.
+
+We are committed to improving ToolNova and providing a useful experience for everyone.`,
+
+  privacy: `Privacy Policy
+
+Last updated: November 29, 2026
+
+ToolNova respects your privacy.
+
+1. File Processing
+Files selected for our tools are processed locally in your browser. ToolNova does not intentionally upload these files to its servers.
+
+2. Local Storage
+We use browser local storage to remember your theme, favorite tools and cookie preferences.
+
+3. Google Analytics
+With your consent, we use Google Analytics to understand website usage, device information and visitor interactions.
+
+4. Cookies
+You can accept or reject optional analytics cookies and change your preferences through Cookie Settings in the footer.
+
+5. Advertising
+ToolNova is preparing to use Google AdSense. Advertising is not currently enabled. This policy will be updated before advertising is activated.
+
+6. Hosting
+Our hosting provider may process technical information such as IP addresses and browser requests to deliver and protect the website.
+
+7. External Services
+Third-party services may have their own privacy policies.
+
+8. Your Privacy Choices
+You can manage cookies, clear local storage and contact us regarding privacy concerns.
+
+9. Contact
+For privacy-related questions, email k4436423@gmail.com.`,
+
+  terms: `Terms and Conditions
+
+By using ToolNova, you agree to these terms.
+
+1. Free Access
+ToolNova provides free online utilities for personal and lawful use.
+
+2. Acceptable Use
+Users must not misuse the website, distribute malicious content or interfere with its operation.
+
+3. User Responsibility
+You are responsible for the files and information you process using our tools.
+
+4. Accuracy
+We aim to provide useful results but cannot guarantee complete accuracy or uninterrupted availability.
+
+5. Limitation of Liability
+To the extent permitted by applicable law, ToolNova is not responsible for losses resulting from reliance on tool results.
+
+6. Changes
+We may update, improve or discontinue tools and website features.
+
+7. Contact
+For questions about these terms, contact k4436423@gmail.com.`,
+
+  contact: `Contact Us
+
+Thank you for visiting ToolNova.
+
+We welcome your questions, feedback, suggestions and reports about website issues.
+
+You can contact us for:
+
+- Technical support
+- Tool errors
+- Feature requests
+- Privacy concerns
+- Business inquiries
+
+Email: k4436423@gmail.com
+
+Please do not include passwords, confidential documents or sensitive personal information in your messages.`,
+
+  disclaimer: `Disclaimer
+
+ToolNova provides online tools for general informational and practical purposes.
+
+Although we aim to provide accurate results, all tools are provided without guarantees of accuracy or suitability for a particular purpose.
+
+Financial calculations are estimates and do not constitute financial advice.
+
+BMI calculations are general screening estimates and do not constitute medical advice.
+
+Users should independently verify important results and keep backups of original files.
+
+For questions, contact k4436423@gmail.com.`
+};
 
   React.useEffect(() => {
     const oldPath = location.hash.slice(1);
@@ -522,7 +617,9 @@ function App() {
         ) : Object.hasOwn(legal, path) ? (
           <section className="panel">
             <h1>{path.charAt(0).toUpperCase() + path.slice(1)}</h1>
-            <p>{legal[path]}</p>
+            <p style={{whiteSpace: 'pre-line', lineHeight: 1.8}}>
+  {legal[path]}
+</p>
           </section>
         ) : path ? (
           <section className="panel">
