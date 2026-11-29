@@ -1,35 +1,4 @@
 <!doctype html><html lang="en"><head>
   
-<!-- ToolNova Google Analytics -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
 
-  gtag('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied'
-  });
-
-  function enableAnalytics() {
-    if (window.analyticsEnabled) return;
-    window.analyticsEnabled = true;
-
-    gtag('consent', 'update', {
-      analytics_storage: 'granted'
-    });
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-CM7ZZ5EJHX';
-    document.head.appendChild(script);
-
-    gtag('js', new Date());
-    gtag('config', 'G-CM7ZZ5EJHX', {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
-  }
-</script>
 <meta name="google-site-verification" content="5_A69ITVrVM41d8yi91mhB99GFEMxmYSCpE5vi7MYQE" /><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free browser-based image, PDF, text and calculator tools."><title>ToolNova — Free online tools</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
